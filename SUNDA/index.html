@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Portofolio perjalanan belajar dan karya selama di sekolah.">
+  <title>Portofolio Basa Sunda</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --paper: #111111;
+      --ink: #f5f2e8;
+      --muted: #b7b2a3;
+      --green: #f2c431;
+      --green-dark: #d5a900;
+      --lime: #f8e9a4;
+      --line: #39362b;
+      --white: #1b1a17;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+
+    .topbar {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      background: rgba(17, 17, 17, .92);
+      border-bottom: 1px solid rgba(242, 196, 49, .15);
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: -.03em;
+    }
+    .brand-mark {
+      display: grid;
+      width: 35px;
+      height: 35px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--paper);
+      font-family: var(--serif);
+      font-size: 19px;
+      font-style: italic;
+    }
+    .nav-links { display: flex; align-items: center; gap: 8px; }
+    .nav-item { position: relative; }
+    .nav-links a {
+      padding: 9px 16px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background .2s, color .2s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: var(--green);
+      color: var(--paper);
+    }
+    .nav-trigger { display: inline-flex; align-items: center; gap: 8px; }
+    .nav-trigger::after {
+      width: 7px;
+      height: 7px;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      content: "";
+      transform: translateY(-2px) rotate(45deg);
+      transition: transform .2s;
+    }
+    .nav-item:hover .nav-trigger::after,
+    .nav-item:focus-within .nav-trigger::after { transform: translateY(2px) rotate(225deg); }
+    .nav-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      z-index: 11;
+      display: grid;
+      min-width: 172px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--white);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, .45);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(7px);
+      transition: opacity .18s, transform .18s, visibility .18s;
+      visibility: hidden;
+    }
+    .nav-subitem { position: relative; }
+    .nav-links .nav-subitem > a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .nav-subitem > a::after {
+      width: 7px;
+      height: 7px;
+      border-right: 1.5px solid currentColor;
+      border-bottom: 1.5px solid currentColor;
+      content: "";
+      transform: rotate(-45deg);
+    }
+    .nav-submenu {
+      position: absolute;
+      top: 0;
+      right: 100%;
+      z-index: 12;
+      display: grid;
+      min-width: 165px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--white);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, .45);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-7px);
+      transition: opacity .18s, transform .18s, visibility .18s;
+      visibility: hidden;
+    }
+    .nav-subitem:hover .nav-submenu,
+    .nav-subitem:focus-within .nav-submenu {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0);
+      visibility: visible;
+    }
+    .nav-item:last-child .nav-dropdown { right: 0; left: auto; }
+    .nav-item:hover .nav-dropdown,
+    .nav-item:focus-within .nav-dropdown {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+      visibility: visible;
+    }
+    .nav-links .nav-dropdown a {
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: var(--ink);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .nav-links .nav-dropdown a:hover,
+    .nav-links .nav-dropdown a:focus-visible { background: var(--lime); color: var(--paper); }
+    .nav-links a:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 64px;
+      min-height: 600px;
+      padding: 76px 0 84px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 20px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      width: 25px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 650px;
+      margin-bottom: 22px;
+      font-family: var(--serif);
+      font-size: clamp(48px, 6vw, 76px);
+      font-weight: 400;
+      letter-spacing: -.055em;
+      line-height: 1.04;
+    }
+    h1 em { color: var(--green); font-weight: 400; }
+    .hero-copy {
+      max-width: 475px;
+      margin-bottom: 30px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 21px;
+      border: 1px solid var(--green);
+      border-radius: 999px;
+      background: var(--green);
+      color: var(--paper);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--green-dark); }
+    .button.secondary { background: transparent; color: var(--green); }
+    .button.secondary:hover { background: var(--lime); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; }
+
+    .portrait-card {
+      position: relative;
+      min-height: 405px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 48% 48% 25px 25px;
+      background:
+        radial-gradient(ellipse at 50% 35%, rgba(242,196,49,.35), transparent 49%),
+        linear-gradient(145deg, #51420e, #282315 62%, #171611);
+    }
+    .portrait-card::before, .portrait-card::after {
+      position: absolute;
+      border: 1px solid rgba(242, 196, 49, .24);
+      border-radius: 50%;
+      content: "";
+    }
+    .portrait-card::before { width: 310px; height: 310px; }
+    .portrait-card::after { width: 370px; height: 370px; }
+    .portrait-symbol {
+      z-index: 1;
+      display: grid;
+      width: 190px;
+      height: 190px;
+      place-items: center;
+      border: 1px solid rgba(242, 196, 49, .3);
+      border-radius: 50%;
+      background: rgba(17, 17, 17, .7);
+      color: var(--green);
+      font-family: var(--serif);
+      font-size: 86px;
+      font-style: italic;
+    }
+    .intro-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .intro-item { padding: 22px 24px 22px 0; }
+    .intro-item + .intro-item { padding-left: 24px; border-left: 1px solid var(--line); }
+    .intro-item span { display: block; color: var(--muted); font-size: 12px; }
+    .intro-item strong { display: block; margin-top: 3px; font-size: 15px; }
+
+    .section { padding: 100px 0; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 36px;
+    }
+    .section-heading h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(38px, 5vw, 54px);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1.1;
+    }
+    .section-heading p { max-width: 370px; margin: 0; color: var(--muted); font-size: 14px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+    .biodata-section { min-height: calc(100vh - 76px); }
+    .biodata-section .section-heading { margin-bottom: 30px; }
+    .biodata-section .section-heading h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(42px, 5vw, 58px);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: 1.1;
+    }
+    .biodata-layout {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: stretch;
+      gap: 24px;
+    }
+    .biodata-layout .portrait-card {
+      min-height: 380px;
+      border-radius: 22px;
+    }
+    .portrait-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 36%;
+    }
+    .biodata-card {
+      display: flex;
+      align-items: center;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--white);
+    }
+    .biodata-card .detail-list { width: 100%; }
+    .customization-section { padding-top: 0; }
+    .custom-column {
+      min-height: 240px;
+      padding: 32px;
+      border: 1px dashed var(--green);
+      border-radius: 22px;
+      background: var(--white);
+    }
+    .custom-column h2 {
+      margin: 0 0 12px;
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 400;
+    }
+    .custom-column p { margin: 0; color: var(--muted); }
+    .about-copy {
+      max-width: 490px;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 22px;
+      line-height: 1.55;
+    }
+    .detail-list { border-top: 1px solid var(--line); }
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .detail-row span:first-child { color: var(--muted); }
+    .detail-row span:last-child { font-weight: 600; text-align: right; }
+
+    .year-section { background: #1a1915; }
+    .year-section.alt { background: var(--paper); }
+    .year-kicker {
+      display: inline-block;
+      margin-bottom: 9px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+    .card {
+      min-height: 220px;
+      padding: 26px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,.3); }
+    .card-icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      margin-bottom: 28px;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--lime);
+      color: var(--paper);
+      font-family: var(--serif);
+      font-size: 20px;
+    }
+    .card h3 { margin-bottom: 8px; font-family: var(--serif); font-size: 22px; font-weight: 400; }
+    .card p { margin-bottom: 0; color: var(--muted); font-size: 13px; }
+    .year-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      max-width: 720px;
+      margin-top: 23px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .year-note b { color: var(--green); font-size: 16px; }
+    .semester-block + .semester-block {
+      margin-top: 58px;
+      padding-top: 45px;
+      border-top: 1px solid rgba(242, 196, 49, .2);
+    }
+    .semester-heading { margin-bottom: 24px; }
+    .semester-heading h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 400;
+      letter-spacing: -.03em;
+    }
+
+    .closing {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 40px;
+      border-radius: 22px;
+      background: var(--green);
+      color: var(--paper);
+    }
+    .closing h2 {
+      max-width: 500px;
+      margin-bottom: 8px;
+      font-family: var(--serif);
+      font-size: clamp(30px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -.035em;
+      line-height: 1.12;
+    }
+    .closing p { margin: 0; color: rgba(17,17,17,.74); font-size: 14px; }
+    .closing .button { flex: 0 0 auto; border-color: var(--paper); background: var(--paper); color: var(--green); }
+    .closing .button:hover { background: var(--lime); }
+    footer { padding: 30px 0; color: var(--muted); font-size: 12px; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 560px); }
+      .nav { min-height: 68px; gap: 12px; }
+      .brand { font-size: 14px; }
+      .brand-mark { width: 31px; height: 31px; }
+      .nav-links { gap: 0; }
+      .nav-links a { padding: 8px 10px; font-size: 12px; }
+      .nav-dropdown { left: auto; right: 0; }
+      .nav-links .nav-dropdown a { padding: 10px 12px; font-size: 12px; }
+      .hero { grid-template-columns: 1fr; gap: 38px; min-height: auto; padding: 66px 0 55px; }
+      .hero-copy { font-size: 16px; }
+      .portrait-card { min-height: 320px; border-radius: 45% 45% 20px 20px; }
+      .portrait-symbol { width: 150px; height: 150px; font-size: 68px; }
+      .portrait-card::before { width: 250px; height: 250px; }
+      .portrait-card::after { width: 300px; height: 300px; }
+      .intro-strip { grid-template-columns: 1fr; }
+      .intro-item, .intro-item + .intro-item { padding: 14px 0; border-left: 0; }
+      .intro-item + .intro-item { border-top: 1px solid var(--line); }
+      .section { padding: 72px 0; }
+      .biodata-section { min-height: auto; }
+      .biodata-layout { grid-template-columns: 1fr; gap: 16px; }
+      .biodata-layout .portrait-card { min-height: 280px; }
+      .biodata-card { padding: 22px; }
+      .custom-column { min-height: 200px; padding: 24px; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 14px; margin-bottom: 27px; }
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .about-copy { font-size: 20px; }
+      .cards { grid-template-columns: 1fr; gap: 12px; }
+      .card { min-height: auto; }
+      .card-icon { margin-bottom: 20px; }
+      .closing { align-items: flex-start; flex-direction: column; padding: 30px 24px; }
+      .footer-row { flex-direction: column; gap: 5px; }
+    }
+    @media (max-width: 390px) {
+      .wrap { width: calc(100% - 28px); }
+      .brand { gap: 7px; font-size: 12px; }
+      .nav-links a { padding: 7px 8px; font-size: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Navigasi utama">
+      <a class="brand" href="#home" aria-label="Portofolio pelajar, kembali ke Home">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>Portofolio Sunda</span>
+      </a>
+      <div class="nav-links">
+        <a class="active" href="#home">Home</a>
+        <div class="nav-item">
+          <a class="nav-trigger" href="#kustomisasi" aria-haspopup="true">Kelas X</a>
+          <div class="nav-dropdown" aria-label="Semester Kelas X">
+            <div class="nav-subitem">
+              <a href="Semester1.html" aria-haspopup="true">Semester 1</a>
+              <div class="nav-submenu" aria-label="Materi Semester 1">
+                <a href="Semester1.html#materi-babad-sunda">Babad Sunda</a>
+                <a href="Semester1.html#materi-aksara-sunda">Aksara Sunda</a>
+              </div>
+            </div>
+            <div class="nav-subitem">
+              <a href="Semester2.html" aria-haspopup="true">Semester 2</a>
+              <div class="nav-submenu" aria-label="Materi Semester 2">
+                <a href="Semester2.html#materi-biantara">Biantara</a>
+                <a href="Semester2.html#materi-sajak-sunda">Sajak Sunda</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-trigger" href="#kustomisasi" aria-haspopup="true">Kelas XI</a>
+          <div class="nav-dropdown" aria-label="Semester Kelas XI">
+            <div class="nav-subitem">
+              <a href="Semester3.html" aria-haspopup="true">Semester 3</a>
+              <div class="nav-submenu" aria-label="Materi Semester 3">
+                <a href="CARPON.html">Carpon</a>
+                <a href="BIOGRAFI.html">Biografi</a>
+              </div>
+            </div>
+            <a href="#kustomisasi">Semester 4</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section wrap biodata-section" id="home">
+      <div class="section-heading">
+        <div>
+          <span class="year-kicker"></span>
+          <h1>Biodata Abdi</h1>
+        </div>
+      </div>
+      <div class="biodata-layout">
+        <div class="biodata-card">
+          <div class="detail-list">
+            <div class="detail-row"><span>Nama lengkap</span><span>Daniel Eleazar Tanu</span></div>
+            <div class="detail-row"><span>NIS</span><span>252610006</span></div>
+            <div class="detail-row"><span>Tempat, tanggal lahir</span><span>Bandung, 30 Desember 2009</span></div>
+            <div class="detail-row"><span>Alamat</span><span>Svarga Secret Garden No. 7</span></div>
+            <div class="detail-row"><span>Hobi</span><span>maénkeun alat musik</span></div>
+          </div>
+        </div>
+        <div class="portrait-card" aria-label="Foto profil">
+          <img class="portrait-photo" src="FOTO/FOTO%20PROFIL.jpeg" alt="Foto profil">
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap customization-section" id="kustomisasi" aria-label="Kolom kustomisasi">
+      <div class="custom-column">
+        <span class="year-kicker">Sampurasun !</span>
+        <h3>Punten, nepangkeun, wasta abdi Daniel Eleazar Tanu, Abdi lahir 30 Desember 2009, Abdi ayeuna diajar di SMA Negeri 3 Bandung. Abdi gaduh hobi jeung minat tina dunia musik modern sareng musik tradisional, supados eta abdi ngiring eskur-eskur musik di SMA negeri 3 Bandung nyaeta LSS (Lingkung Seni Sunda), Band 3 jeung MK 3</h3>
+        <p>
+</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const primaryNavLinks = document.querySelectorAll(".nav-links > a, .nav-item > .nav-trigger");
+
+    document.querySelector(".nav-links").addEventListener("click", (event) => {
+      const target = event.target.closest("a");
+      if (!target) return;
+
+      const item = target.closest(".nav-item");
+      const selectedLink = item ? item.querySelector(".nav-trigger") : target;
+      primaryNavLinks.forEach((link) => {
+        link.classList.toggle("active", link === selectedLink);
+      });
+    });
+  </script>
+</body>
+</html>

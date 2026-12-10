@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Daftar shortcut materi Basa Sunda Semester 2.">
+  <title>Materi Semester 2 — Portofolio Basa Sunda</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --paper: #111;
+      --ink: #f5f2e8;
+      --muted: #b7b2a3;
+      --yellow: #f2c431;
+      --yellow-soft: #f8e9a4;
+      --line: #39362b;
+      --surface: #1b1a17;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.6; }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar { position: sticky; z-index: 10; top: 0; background: rgba(17,17,17,.92); border-bottom: 1px solid rgba(242,196,49,.15); backdrop-filter: blur(14px); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); font-weight: 700; letter-spacing: -.03em; text-decoration: none; }
+    .brand-mark { display: grid; width: 35px; height: 35px; place-items: center; border-radius: 50%; background: var(--yellow); color: var(--paper); font-family: var(--serif); font-size: 19px; font-style: italic; }
+    .nav-links { display: flex; align-items: center; gap: 8px; }
+    .nav-item { position: relative; }
+    .nav-links a { padding: 9px 16px; border-radius: 999px; color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: none; transition: background .2s, color .2s; }
+    .nav-links a:hover, .nav-links a.active { background: var(--yellow); color: var(--paper); }
+    .nav-trigger { display: inline-flex; align-items: center; gap: 8px; }
+    .nav-trigger::after { width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; content: ""; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+    .nav-item:hover .nav-trigger::after, .nav-item:focus-within .nav-trigger::after { transform: translateY(2px) rotate(225deg); }
+    .nav-dropdown { position: absolute; top: 100%; left: 0; z-index: 11; display: grid; min-width: 172px; padding: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); box-shadow: 0 14px 30px rgba(0,0,0,.45); opacity: 0; pointer-events: none; transform: translateY(7px); transition: opacity .18s, transform .18s, visibility .18s; visibility: hidden; }
+    .nav-subitem { position: relative; }
+    .nav-links .nav-subitem > a { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .nav-subitem > a::after { width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; content: ""; transform: rotate(-45deg); }
+    .nav-submenu { position: absolute; top: 0; right: 100%; z-index: 12; display: grid; min-width: 165px; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: 0 14px 30px rgba(0,0,0,.45); opacity: 0; pointer-events: none; transform: translateX(-7px); transition: opacity .18s,transform .18s,visibility .18s; visibility: hidden; }
+    .nav-subitem:hover .nav-submenu, .nav-subitem:focus-within .nav-submenu { opacity: 1; pointer-events: auto; transform: translateX(0); visibility: visible; }
+    .nav-item:last-child .nav-dropdown { right: 0; left: auto; }
+    .nav-item:hover .nav-dropdown, .nav-item:focus-within .nav-dropdown { opacity: 1; pointer-events: auto; transform: translateY(0); visibility: visible; }
+    .nav-links .nav-dropdown a { padding: 10px 12px; border-radius: 8px; color: var(--ink); font-size: 13px; white-space: nowrap; }
+    .nav-links .nav-dropdown a:hover, .nav-links .nav-dropdown a:focus-visible { background: var(--yellow-soft); color: var(--paper); }
+    .nav-links a:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+    main { padding: 82px 0 100px; }
+    .eyebrow { margin: 0 0 12px; color: var(--yellow); font-size: 12px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    h1, h2, p { margin-top: 0; }
+    h1 { margin-bottom: 14px; font-family: var(--serif); font-size: clamp(42px,6vw,66px); font-weight: 400; letter-spacing: -.05em; line-height: 1.08; }
+    .intro { max-width: 580px; margin-bottom: 38px; color: var(--muted); font-size: 16px; }
+    .material-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+    .material-card { display: flex; min-height: 285px; flex-direction: column; overflow: hidden; padding: 25px; border: 1px solid var(--line); border-radius: 20px; background: radial-gradient(circle at 100% 0,rgba(242,196,49,.09),transparent 40%),var(--surface); transition: transform .2s,border-color .2s,box-shadow .2s; }
+    .material-card:hover { transform: translateY(-5px); border-color: rgba(242,196,49,.65); box-shadow: 0 16px 34px rgba(0,0,0,.28); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 36px; }
+    .card-number { display: grid; width: 46px; height: 46px; place-items: center; border-radius: 14px; background: var(--yellow-soft); color: var(--paper); font-family: var(--serif); font-size: 20px; }
+    .card-tag { padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 11px; font-weight: 700; }
+    .material-card h2 { margin-bottom: 9px; font-family: var(--serif); font-size: 25px; font-weight: 400; letter-spacing: -.025em; }
+    .material-card p { margin-bottom: 24px; color: var(--muted); font-size: 13px; }
+    .card-action { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 15px; border-top: 1px solid var(--line); color: var(--yellow); font-size: 13px; font-weight: 700; }
+    .card-action span { font-size: 18px; }
+    .customize-note { margin: 24px 0 0; color: var(--muted); font-size: 13px; }
+    .back-link { display: inline-flex; margin-top: 35px; color: var(--muted); font-size: 13px; text-decoration: none; }
+    .back-link:hover { color: var(--yellow); }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px,560px); }
+      .nav { min-height: 68px; gap: 12px; }
+      .brand { gap: 8px; font-size: 13px; }
+      .brand-mark { width: 31px; height: 31px; }
+      .nav-links { gap: 0; }
+      .nav-links a { padding: 8px 9px; font-size: 12px; }
+      .nav-dropdown { right: 0; left: auto; }
+      .nav-links .nav-dropdown a { padding: 10px 12px; font-size: 12px; }
+      main { padding: 64px 0 76px; }
+      .material-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; }
+      .material-card { min-height: 260px; padding: 20px; }
+      .card-top { margin-bottom: 28px; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: calc(100% - 28px); }
+      .brand { font-size: 11px; }
+      .nav-links a { padding: 7px; font-size: 10px; }
+      .material-grid { grid-template-columns: 1fr; }
+      .material-card { min-height: 220px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Navigasi utama">
+      <a class="brand" href="index.html#home" aria-label="Portofolio Basa Sunda, kembali ke Home"><span class="brand-mark" aria-hidden="true">S</span><span>Portofolio Sunda</span></a>
+      <div class="nav-links">
+        <a href="index.html#home">Home</a>
+        <div class="nav-item">
+          <a class="nav-trigger active" href="#daftar-materi" aria-haspopup="true">Kelas X</a>
+          <div class="nav-dropdown" aria-label="Semester Kelas X">
+            <div class="nav-subitem">
+              <a href="Semester1.html" aria-haspopup="true">Semester 1</a>
+              <div class="nav-submenu" aria-label="Materi Semester 1">
+                <a href="Semester1.html#materi-babad-sunda">Babad Sunda</a>
+                <a href="Semester1.html#materi-aksara-sunda">Aksara Sunda</a>
+              </div>
+            </div>
+            <div class="nav-subitem">
+              <a class="active" href="#daftar-materi" aria-haspopup="true">Semester 2</a>
+              <div class="nav-submenu" aria-label="Materi Semester 2">
+                <a href="#materi-biantara">Biantara</a>
+                <a href="#materi-sajak-sunda">Sajak Sunda</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="nav-item">
+          <a class="nav-trigger" href="Semester3.html" aria-haspopup="true">Kelas XI</a>
+          <div class="nav-dropdown" aria-label="Semester Kelas XI">
+            <div class="nav-subitem">
+              <a href="Semester3.html" aria-haspopup="true">Semester 3</a>
+              <div class="nav-submenu" aria-label="Materi Semester 3">
+                <a href="CARPON.html">Carpon</a>
+                <a href="BIOGRAFI.html">Biografi</a>
+              </div>
+            </div>
+            <a href="index.html#kustomisasi">Semester 4</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap" id="daftar-materi">
+    <p class="eyebrow">Kelas X · Semester 2</p>
+    <h1>Shortcut Materi</h1>
+    <p class="intro">Kumpulan pintasan materi Basa Sunda Semester 2. Sesuaikan judul, ringkasan, dan tautan pada setiap kartu dengan materi yang ingin kamu bagikan.</p>
+    <div class="material-grid" aria-label="Daftar shortcut materi Semester 2">
+      <article class="material-card" id="materi-biantara"><div class="card-top"><span class="card-number">01</span><span class="card-tag">Materi 1</span></div><h2>Biantara</h2><p>Biantara nyaéta pidato atau ceramah, biantara nyaéta kegiatan berbicara di depan orang banyak (cumariata hareupeun balaréa) kanggo nyampekeun informasi, gagasan, atawa pesan nganggo bahasa Sunda. 
+</p><div class="card-action">Tautan materi belum ditambahkan <span aria-hidden="true">↗</span></div></article>
+      <article class="material-card" id="materi-sajak-sunda"><div class="card-top"><span class="card-number">02</span><span class="card-tag">Materi 2</span></div><h2>Sajak Sunda</h2><p>Sajak Sunda nyaeta salah sahiji jenis karya sastra Sunda nu bentukna karangan puisi hasil pemikiran pembuatnya. </p><div class="card-action">Tautan materi belum ditambahkan <span aria-hidden="true">↗</span></div></article>
+    </div>
+    <p class="customize-note">Untuk mengustomisasi kartu, ubah judul dan ringkasan di file HTML. Tambahkan tautan pada bagian “Tautan materi” saat URL materi tersedia.</p>
+    <a class="back-link" href="index.html#home">← Kembali ke Biodata</a>
+  </main>
+</body>
+</html>
