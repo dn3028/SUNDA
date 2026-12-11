@@ -268,7 +268,10 @@
       color: var(--yellow);
       font-size: 13px;
       font-weight: 700;
+      text-decoration: none;
     }
+    .card-action:hover { color: var(--yellow-soft); }
+    .card-action:focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px; }
     .card-action span { font-size: 18px; }
     .customize-note {
       margin: 24px 0 0;
@@ -359,23 +362,23 @@
   <main class="wrap" id="daftar-materi">
     <p class="eyebrow">Kelas X · Semester 1</p>
     <h1>Shortcut Materi</h1>
-    <p class="intro">Kumpulan pintasan materi Basa Sunda Semester 1. Sesuaikan judul, ringkasan, dan tautan pada setiap kartu dengan materi yang ingin kamu bagikan.</p>
+    <p class="intro">Kumpulan pintasan materi Basa Sunda Semester 1.</p>
 
     <div class="material-grid" aria-label="Daftar shortcut materi Semester 1">
       <article class="material-card" id="materi-babad-sunda">
         <div class="card-top"><span class="card-number">01</span><span class="card-tag">Materi 1</span></div>
         <h2>Babad Sunda</h2>
         <p>Babad Sunda téh nyaéta salasahiji wangun sastra tradisional Sunda anu eusina mangrupa cariosan sajarah karajaan atawa tokoh kawéntar di tatar Sunda, kalayan sok dicampurkeun jeung unsur-unsur légénda atawa mitos sangkan carita leuwih matak ngirut.</p>
-        <div class="card-action">Tautan materi belum ditambahkan <span aria-hidden="true">↗</span></div>
+        <a class="card-action" href="BABAD.html">Buka materi <span aria-hidden="true">↗</span></a>
       </article>
       <article class="material-card" id="materi-aksara-sunda">
         <div class="card-top"><span class="card-number">02</span><span class="card-tag">Materi 2</span></div>
         <h2>Aksara sunda</h2>
         <p>Aksara Sunda nyaéta sistem tulisan tradisional anu dumasar kana abugida pikeun nulis basa Sunda.</p>
-        <div class="card-action">Tautan materi belum ditambahkan <span aria-hidden="true">↗</span></div>
+        <a class="card-action" href="AKSARA.html">Buka materi <span aria-hidden="true">↗</span></a>
       </article>
     </div>
-    <p class="customize-note">Untuk mengustomisasi kartu, ubah judul dan ringkasan di file HTML. Tambahkan tautan materi saat URL tersedia.</p>
+    <p class="customize-note"></p>
     <a class="back-link" href="index.html#home">← Kembali ke Biodata</a>
   </main>
 </body>
